@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bathra Construction – Tamil Kovil Architecture</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Tamil:ital@0;1&family=Cinzel+Decorative:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #C9960C;
+      --gold-light: #F0C040;
+      --gold-dim: #7A5A08;
+      --red: #8B1A1A;
+      --red-deep: #5C0A0A;
+      --cream: #FBF3E0;
+      --cream-dark: #EDE0C0;
+      --stone: #2A1F0E;
+      --stone-mid: #3D2B10;
+      --text-dark: #1A0E00;
+      --text-light: #FFF8E7;
+      --saffron: #FF8C00;
+      --teal: #1A6B6B;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'EB Garamond', serif;
+      background: var(--stone);
+      color: var(--text-light);
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--stone); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 4px; }
+
+    /* ══════════════════════════════════════════
+       PRELOADER
+    ══════════════════════════════════════════ */
+    #preloader {
+      position: fixed; inset: 0; background: var(--stone);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 9999; transition: opacity 0.8s ease;
+    }
+    .preloader-om {
+      font-size: 5rem; color: var(--gold);
+      animation: pulse-om 1.5s ease-in-out infinite;
+    }
+    .preloader-text {
+      font-family: 'Tiro Tamil', serif;
+      font-size: 1.4rem; color: var(--gold-light);
+      margin-top: 1rem; letter-spacing: 3px;
+    }
+    @keyframes pulse-om {
+      0%,100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.2); opacity: 0.7; }
+    }
+
+    /* ══════════════════════════════════════════
+       NAV
+    ══════════════════════════════════════════ */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 1000;
+      background: rgba(26,15,0,0.95);
+      border-bottom: 2px solid var(--gold-dim);
+      backdrop-filter: blur(10px);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .nav-logo-icon {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, var(--gold), var(--saffron));
+      clip-path: polygon(50% 0%,61%35%,98%35%,68%57%,79%91%,50%70%,21%91%,32%57%,2%35%,39%35%);
+      animation: spin-slow 20s linear infinite;
+    }
+    @keyframes spin-slow { to { transform: rotate(360deg); } }
+    .nav-logo h1 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.1rem; color: var(--gold-light);
+      line-height: 1.2;
+    }
+    .nav-logo span {
+      font-family: 'Tiro Tamil', serif;
+      font-size: 0.85rem; color: var(--saffron); display: block;
+    }
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none; align-items: center;
+    }
+    .nav-links a {
+      color: var(--cream-dark); text-decoration: none;
+      font-size: 0.95rem; letter-spacing: 1px;
+      transition: color 0.3s;
+      font-family: 'EB Garamond', serif;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--gold), var(--saffron));
+      color: var(--stone) !important;
+      padding: 0.5rem 1.25rem;
+      border-radius: 2px;
+      font-weight: 600 !important;
+      letter-spacing: 1px;
+    }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px; cursor: pointer;
+    }
+    .hamburger span {
+      width: 28px; height: 2px; background: var(--gold); display: block;
+      transition: 0.3s;
+    }
+
+    /* ══════════════════════════════════════════
+       HERO
+    ══════════════════════════════════════════ */
+    #hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(to bottom, rgba(26,15,0,0.5) 0%, rgba(26,15,0,0.85) 100%),
+        url('https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=1800&q=80') center/cover no-repeat;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 6rem 2rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    /* decorative temple silhouette border */
+    #hero::before {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 80px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80'%3E%3Cpath fill='%232A1F0E' d='M0,80 L0,50 L40,50 L40,30 L60,30 L60,10 L80,10 L80,30 L100,30 L100,50 L140,50 L140,30 L160,30 L160,10 L180,10 L180,30 L200,30 L200,50 L240,50 L240,30 L260,30 L260,10 L280,10 L280,30 L300,30 L300,50 L340,50 L340,30 L360,30 L360,0 L380,0 L380,30 L400,30 L400,50 L440,50 L440,30 L460,30 L460,10 L480,10 L480,30 L500,30 L500,50 L540,50 L540,30 L560,30 L560,10 L580,10 L580,30 L600,30 L600,50 L640,50 L640,30 L660,30 L660,0 L680,0 L680,30 L700,30 L700,50 L740,50 L740,30 L760,30 L760,10 L780,10 L780,30 L800,30 L800,50 L840,50 L840,30 L860,30 L860,10 L880,10 L880,30 L900,30 L900,50 L940,50 L940,30 L960,30 L960,0 L980,0 L980,30 L1000,30 L1000,50 L1040,50 L1040,30 L1060,30 L1060,10 L1080,10 L1080,30 L1100,30 L1100,50 L1140,50 L1140,30 L1160,30 L1160,10 L1180,10 L1180,30 L1200,30 L1200,50 L1240,50 L1240,30 L1260,30 L1260,10 L1280,10 L1280,30 L1300,30 L1300,50 L1340,50 L1340,30 L1360,30 L1360,0 L1380,0 L1380,30 L1400,30 L1400,50 L1440,50 L1440,80 Z'/%3E%3C/svg%3E") bottom/cover;
+    }
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      padding: 0.4rem 1.5rem;
+      font-family: 'Tiro Tamil', serif;
+      font-size: 1rem; color: var(--gold-light);
+      letter-spacing: 4px; margin-bottom: 1.5rem;
+      animation: fadeInDown 1s ease 0.3s both;
+    }
+    .hero-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(2.2rem, 6vw, 5rem);
+      color: var(--gold-light);
+      line-height: 1.1;
+      text-shadow: 0 0 40px rgba(201,150,12,0.4);
+      animation: fadeInDown 1s ease 0.5s both;
+    }
+    .hero-title-tamil {
+      font-family: 'Tiro Tamil', serif;
+      font-size: clamp(1.4rem, 4vw, 3rem);
+      color: var(--saffron);
+      display: block; margin-top: 0.5rem;
+      animation: fadeInDown 1s ease 0.7s both;
+    }
+    .hero-subtitle {
+      max-width: 680px; margin: 1.5rem auto 0;
+      font-size: 1.15rem; color: var(--cream-dark);
+      line-height: 1.7;
+      animation: fadeInUp 1s ease 0.9s both;
+    }
+    .hero-btns {
+      display: flex; gap: 1rem; margin-top: 2.5rem;
+      flex-wrap: wrap; justify-content: center;
+      animation: fadeInUp 1s ease 1.1s both;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--saffron));
+      color: var(--stone); padding: 0.85rem 2.2rem;
+      border: none; cursor: pointer; font-family: 'Cinzel Decorative', serif;
+      font-size: 0.85rem; letter-spacing: 2px;
+      clip-path: polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(201,150,12,0.4);
+    }
+    .btn-outline {
+      border: 2px solid var(--gold); color: var(--gold-light);
+      padding: 0.85rem 2.2rem; background: transparent;
+      cursor: pointer; font-family: 'Cinzel Decorative', serif;
+      font-size: 0.85rem; letter-spacing: 2px;
+      clip-path: polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);
+      transition: all 0.2s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-outline:hover { background: rgba(201,150,12,0.1); }
+
+    /* floating decorations */
+    .kolam-pattern {
+      position: absolute; opacity: 0.08;
+      font-size: 8rem; top: 10%; left: 5%;
+      animation: float 6s ease-in-out infinite;
+    }
+    .kolam-pattern:nth-child(2) { right: 5%; left: auto; animation-delay: 3s; }
+    @keyframes float {
+      0%,100% { transform: translateY(0) rotate(0); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+    }
+
+    /* ══════════════════════════════════════════
+       MARQUEE STRIP
+    ══════════════════════════════════════════ */
+    .marquee-strip {
+      background: linear-gradient(90deg, var(--red-deep), var(--red), var(--red-deep));
+      padding: 0.6rem 0; overflow: hidden;
+      border-top: 1px solid var(--gold-dim);
+      border-bottom: 1px solid var(--gold-dim);
+    }
+    .marquee-inner {
+      display: flex; gap: 3rem;
+      animation: marquee 30s linear infinite;
+      white-space: nowrap;
+    }
+    .marquee-item {
+      font-family: 'Tiro Tamil', serif;
+      font-size: 0.95rem; color: var(--gold-light);
+      letter-spacing: 2px;
+    }
+    .marquee-item::before { content: '✦ '; color: var(--saffron); }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ══════════════════════════════════════════
+       SECTION SHARED
+    ══════════════════════════════════════════ */
+    section { padding: 5rem 2rem; }
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+    .section-eyebrow {
+      font-family: 'Tiro Tamil', serif;
+      font-size: 0.95rem; color: var(--saffron);
+      letter-spacing: 4px; text-transform: uppercase;
+      display: block; margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.6rem, 4vw, 2.8rem);
+      color: var(--gold-light);
+      line-height: 1.2;
+    }
+    .section-title span {
+      color: var(--saffron);
+    }
+    .divider {
+      width: 120px; height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 1.25rem auto;
+    }
+    .section-subtitle {
+      max-width: 600px; margin: 0 auto;
+      color: var(--cream-dark); font-size: 1.05rem; line-height: 1.7;
+    }
+
+    /* ══════════════════════════════════════════
+       ABOUT
+    ══════════════════════════════════════════ */
+    #about { background: var(--stone-mid); }
+    .about-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+      align-items: center;
+    }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img-wrap img {
+      width: 100%; border-radius: 2px;
+      border: 3px solid var(--gold-dim);
+      display: block;
+    }
+    .about-img-badge {
+      position: absolute; bottom: -1.5rem; right: -1.5rem;
+      background: linear-gradient(135deg, var(--red), var(--red-deep));
+      border: 2px solid var(--gold);
+      padding: 1.2rem; text-align: center; min-width: 120px;
+    }
+    .about-img-badge strong {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 2rem; color: var(--gold-light); display: block;
+    }
+    .about-img-badge span {
+      font-family: 'Tiro Tamil', serif;
+      font-size: 0.8rem; color: var(--cream-dark);
+    }
+    .about-content h3 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.8rem; color: var(--gold-light);
+      margin-bottom: 1rem;
+    }
+    .about-content p {
+      color: var(--cream-dark); line-height: 1.8; margin-bottom: 1.2rem;
+      font-size: 1.05rem;
+    }
+    .about-features {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .about-feature {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+    }
+    .about-feature-icon {
+      width: 36px; height: 36px; min-width: 36px;
+      background: linear-gradient(135deg, var(--gold-dim), var(--gold));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+    .about-feature p {
+      margin: 0; font-size: 0.9rem; color: var(--cream-dark);
+    }
+
+    /* ══════════════════════════════════════════
+       GALLERY – TEMPLES
+    ══════════════════════════════════════════ */
+    #gallery { background: var(--stone); }
+    .gallery-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .gallery-card {
+      position: relative; overflow: hidden; border-radius: 2px;
+      border: 2px solid var(--gold-dim);
+      cursor: pointer;
+    }
+    .gallery-card img {
+      width: 100%; height: 280px; object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+      filter: sepia(10%) saturate(1.2);
+    }
+    .gallery-card:hover img { transform: scale(1.07); }
+    .gallery-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(26,15,0,0.9), transparent 60%);
+      display: flex; flex-direction: column;
+      justify-content: flex-end; padding: 1.25rem;
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .gallery-card:hover .gallery-card-overlay { opacity: 1; }
+    .gallery-card-overlay h4 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1rem; color: var(--gold-light);
+    }
+    .gallery-card-overlay p {
+      font-family: 'Tiro Tamil', serif;
+      font-size: 0.85rem; color: var(--saffron);
+    }
+    .gallery-tag {
+      position: absolute; top: 1rem; left: 1rem;
+      background: var(--red);
+      border: 1px solid var(--gold-dim);
+      padding: 0.25rem 0.75rem;
+      font-size: 0.75rem; color: var(--gold-light);
+      font-family: 'Tiro Tamil', serif; letter-spacing: 1px;
+    }
+
+    /* ══════════════════════════════════════════
+       SERVICES
+    ══════════════════════════════════════════ */
+    #services { background: var(--stone-mid); }
+    .services-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    }
+    .service-card {
+      background: rgba(201,150,12,0.05);
+      border: 1px solid var(--gold-dim);
+      padding: 2rem 1.5rem;
+      position: relative; overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--red), var(--gold), var(--saffron));
+      transform: scaleX(0); transition: transform 0.4s;
+      transform-origin: left;
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover {
+      border-color: var(--gold); transform: translateY(-4px);
+    }
+    .service-icon {
+      font-size: 2.5rem; margin-bottom: 1rem;
+      display: block;
+    }
+    .service-card h3 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1rem; color: var(--gold-light);
+      margin-bottom: 0.5rem;
+    }
+    .service-card h3 span {
+      display: block;
+      font-family: 'Tiro Tamil', serif;
+      font-size: 1rem; color: var(--saffron);
+      margin-top: 0.3rem;
+    }
+    .service-card p {
+      color: var(--cream-dark); font-size: 0.95rem; line-height: 1.6;
+    }
+    .service-card ul {
+      margin-top: 1rem; padding-left: 1.2rem; color: var(--cream-dark);
+      font-size: 0.9rem; line-height: 1.8;
+    }
+    .service-card ul li::marker { color: var(--gold); }
+
+    /* ══════════════════════════════════════════
+       PROCESS
+    ══════════════════════════════════════════ */
+    #process { background: var(--stone); }
+    .process-steps {
+      max-width: 900px; margin: 0 auto;
+      position: relative;
+    }
+    .process-line {
+      position: absolute; left: 28px; top: 0; bottom: 0; width: 2px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+    .process-step {
+      display: flex; gap: 2rem; margin-bottom: 2.5rem;
+      align-items: flex-start;
+    }
+    .step-num {
+      min-width: 56px; height: 56px;
+      background: linear-gradient(135deg, var(--red-deep), var(--red));
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.1rem; color: var(--gold-light);
+      z-index: 1;
+    }
+    .step-content h4 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.1rem; color: var(--gold-light);
+      margin-bottom: 0.4rem;
+    }
+    .step-content p {
+      color: var(--cream-dark); font-size: 0.95rem; line-height: 1.6;
+    }
+
+    /* ══════════════════════════════════════════
+       STATS
+    ══════════════════════════════════════════ */
+    #stats {
+      background: linear-gradient(135deg, var(--red-deep), var(--stone-mid));
+      border-top: 2px solid var(--gold-dim);
+      border-bottom: 2px solid var(--gold-dim);
+      padding: 4rem 2rem;
+    }
+    .stats-grid {
+      max-width: 1000px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
+      text-align: center;
+    }
+    .stat-item strong {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 2.5rem; color: var(--gold-light);
+      display: block;
+    }
+    .stat-item span {
+      font-family: 'Tiro Tamil', serif;
+      font-size: 0.9rem; color: var(--cream-dark);
+    }
+
+    /* ══════════════════════════════════════════
+       BOOKING / ENQUIRY
+    ══════════════════════════════════════════ */
+    #booking { background: var(--stone-mid); }
+    .booking-wrap {
+      max-width: 800px; margin: 0 auto;
+      background: rgba(201,150,12,0.04);
+      border: 1px solid var(--gold-dim);
+      padding: 3rem;
+    }
+    .form-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;
+    }
+    .form-group {
+      display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label {
+      font-family: 'Tiro Tamil', serif;
+      font-size: 0.9rem; color: var(--gold-light);
+      letter-spacing: 1px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--gold-dim);
+      color: var(--cream);
+      padding: 0.75rem 1rem;
+      font-family: 'EB Garamond', serif;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s;
+      border-radius: 2px;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+    .form-group select option { background: var(--stone); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    /* ══════════════════════════════════════════
+       PAYMENT
+    ══════════════════════════════════════════ */
+    #payment { background: var(--stone); }
+    .payment-wrap {
+      max-width: 700px; margin: 0 auto;
+    }
+    .payment-tabs {
+      display: flex; border-bottom: 2px solid var(--gold-dim);
+      margin-bottom: 2rem;
+    }
+    .pay-tab {
+      flex: 1; padding: 0.85rem;
+      background: none; border: none; cursor: pointer;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.8rem; color: var(--cream-dark);
+      letter-spacing: 1px; transition: color 0.3s;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+    }
+    .pay-tab.active {
+      color: var(--gold-light);
+      border-bottom-color: var(--gold);
+    }
+    .pay-panel { display: none; }
+    .pay-panel.active { display: block; }
+    .amount-presets {
+      display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.25rem;
+    }
+    .amt-btn {
+      background: rgba(201,150,12,0.1);
+      border: 1px solid var(--gold-dim);
+      color: var(--gold-light); padding: 0.5rem 1.1rem;
+      cursor: pointer; font-family: 'Cinzel Decorative', serif;
+      font-size: 0.8rem; transition: all 0.2s; border-radius: 2px;
+    }
+    .amt-btn:hover, .amt-btn.selected {
+      background: var(--gold); color: var(--stone);
+    }
+    .pay-info {
+      background: rgba(201,150,12,0.08);
+      border: 1px solid var(--gold-dim); padding: 1.25rem;
+      margin-bottom: 1.25rem;
+      border-left: 3px solid var(--gold);
+    }
+    .pay-info p {
+      font-family: 'Tiro Tamil', serif;
+      font-size: 0.9rem; color: var(--cream-dark); line-height: 1.7;
+    }
+    .upi-logos {
+      display: flex; gap: 1rem; align-items: center; margin: 1rem 0;
+      flex-wrap: wrap;
+    }
+    .upi-logo {
+      background: white; padding: 0.4rem 0.8rem;
+      border-radius: 4px; font-weight: 700; font-size: 0.85rem;
+    }
+    .pay-success {
+      display: none;
+      text-align: center; padding: 2rem;
+    }
+    .pay-success-icon {
+      font-size: 3rem; display: block; margin-bottom: 1rem;
+      animation: pop 0.4s ease;
+    }
+    .pay-success h3 {
+      font-family: 'Cinzel Decorative', serif;
+      color: var(--gold-light); font-size: 1.3rem;
+    }
+    .pay-success p {
+      color: var(--cream-dark); margin-top: 0.5rem;
+      font-family: 'Tiro Tamil', serif;
+    }
+    @keyframes pop { 0% { transform: scale(0); } 80% { transform: scale(1.2); } 100% { transform: scale(1); } }
+
+    /* ══════════════════════════════════════════
+       AI CHATBOT
+    ══════════════════════════════════════════ */
+    #chatbot-btn {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 900;
+      width: 64px; height: 64px;
+      background: linear-gradient(135deg, var(--red), var(--red-deep));
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      font-size: 1.75rem;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: pulse-chat 3s ease-in-out infinite;
+    }
+    #chatbot-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 32px rgba(201,150,12,0.4);
+    }
+    @keyframes pulse-chat {
+      0%,100% { box-shadow: 0 4px 24px rgba(0,0,0,0.5); }
+      50% { box-shadow: 0 4px 24px rgba(201,150,12,0.5), 0 0 0 8px rgba(201,150,12,0.1); }
+    }
+    #chatbot-badge {
+      position: absolute; top: -4px; right: -4px;
+      background: var(--saffron); color: var(--stone);
+      width: 18px; height: 18px; border-radius: 50%;
+      font-size: 0.65rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    #chat-window {
+      display: none;
+      position: fixed; bottom: 7rem; right: 2rem; z-index: 901;
+      width: 380px; max-height: 560px;
+      background: var(--stone-mid);
+      border: 2px solid var(--gold-dim);
+      border-radius: 4px;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+      animation: slideUp 0.3s ease;
+    }
+    #chat-window.open { display: flex; }
+    @keyframes slideUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+
+    .chat-header {
+      background: linear-gradient(90deg, var(--red-deep), var(--stone));
+      border-bottom: 1px solid var(--gold-dim);
+      padding: 1rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .chat-header-info { display: flex; align-items: center; gap: 0.75rem; }
+    .chat-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--saffron));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .chat-header-info h4 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.85rem; color: var(--gold-light);
+    }
+    .chat-header-info span {
+      font-family: 'Tiro Tamil', serif;
+      font-size: 0.75rem; color: var(--saffron);
+    }
+    .chat-close {
+      background: none; border: none; color: var(--cream-dark);
+      cursor: pointer; font-size: 1.2rem; padding: 0.25rem;
+    }
+    .chat-body {
+      flex: 1; overflow-y: auto; padding: 1.25rem;
+      display: flex; flex-direction: column; gap: 1rem;
+      max-height: 380px;
+    }
+    .chat-bubble {
+      max-width: 85%;
+      padding: 0.75rem 1rem;
+      border-radius: 2px;
+      font-family: 'Tiro Tamil', serif;
+      font-size: 0.9rem; line-height: 1.5;
+    }
+    .bubble-bot {
+      background: rgba(201,150,12,0.1);
+      border: 1px solid var(--gold-dim);
+      color: var(--cream);
+      align-self: flex-start;
+      border-radius: 0 8px 8px 8px;
+    }
+    .bubble-user {
+      background: var(--red-deep);
+      border: 1px solid var(--red);
+      color: var(--cream);
+      align-self: flex-end;
+      border-radius: 8px 0 8px 8px;
+    }
+    .bubble-typing {
+      display: flex; gap: 5px; align-items: center;
+      padding: 0.75rem 1rem;
+    }
+    .bubble-typing span {
+      width: 8px; height: 8px; background: var(--gold);
+      border-radius: 50%;
+      animation: typing 1s ease-in-out infinite;
+    }
+    .bubble-typing span:nth-child(2) { animation-delay: 0.2s; }
+    .bubble-typing span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes typing { 0%,80%,100% { opacity: 0.3; } 40% { opacity: 1; } }
+
+    .chat-input-area {
+      display: flex; gap: 0.5rem; padding: 0.85rem;
+      border-top: 1px solid var(--gold-dim);
+      background: rgba(0,0,0,0.2);
+    }
+    .chat-input {
+      flex: 1;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--gold-dim);
+      color: var(--cream); padding: 0.6rem 0.85rem;
+      font-family: 'Tiro Tamil', serif; font-size: 0.9rem;
+      outline: none; border-radius: 2px;
+    }
+    .chat-input:focus { border-color: var(--gold); }
+    .chat-send {
+      background: linear-gradient(135deg, var(--gold), var(--saffron));
+      border: none; cursor: pointer; color: var(--stone);
+      padding: 0.6rem 1rem; border-radius: 2px;
+      font-size: 1rem;
+    }
+
+    /* ══════════════════════════════════════════
+       TESTIMONIALS
+    ══════════════════════════════════════════ */
+    #testimonials { background: var(--stone-mid); }
+    .testi-grid {
+      max-width: 1000px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    }
+    .testi-card {
+      background: rgba(201,150,12,0.04);
+      border: 1px solid var(--gold-dim);
+      padding: 1.75rem;
+    }
+    .testi-stars { color: var(--gold); font-size: 1rem; margin-bottom: 0.75rem; }
+    .testi-card p {
+      color: var(--cream-dark); font-style: italic;
+      line-height: 1.7; margin-bottom: 1rem; font-size: 0.95rem;
+    }
+    .testi-author {
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .testi-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--red), var(--gold-dim));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .testi-name {
+      font-family: 'Tiro Tamil', serif;
+      font-size: 0.9rem; color: var(--gold-light);
+    }
+    .testi-loc {
+      font-size: 0.8rem; color: var(--saffron);
+    }
+
+    /* ══════════════════════════════════════════
+       CONTACT
+    ══════════════════════════════════════════ */
+    #contact { background: var(--stone); }
+    .contact-wrap {
+      max-width: 1000px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1.5fr; gap: 3rem;
+    }
+    .contact-info h3 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.3rem; color: var(--gold-light);
+      margin-bottom: 1.5rem;
+    }
+    .contact-item {
+      display: flex; gap: 1rem; margin-bottom: 1.5rem;
+    }
+    .contact-icon {
+      font-size: 1.4rem; min-width: 2rem;
+    }
+    .contact-item h4 {
+      font-family: 'Tiro Tamil', serif;
+      font-size: 0.85rem; color: var(--saffron);
+    }
+    .contact-item p {
+      color: var(--cream-dark); font-size: 0.95rem; line-height: 1.6;
+    }
+    .social-links {
+      display: flex; gap: 1rem; margin-top: 2rem;
+    }
+    .social-link {
+      width: 42px; height: 42px;
+      background: rgba(201,150,12,0.1);
+      border: 1px solid var(--gold-dim);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; text-decoration: none;
+      transition: background 0.3s;
+    }
+    .social-link:hover { background: var(--gold); }
+
+    /* ══════════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════════ */
+    footer {
+      background: #0D0800;
+      border-top: 2px solid var(--gold-dim);
+      padding: 2rem;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.3rem; color: var(--gold-light);
+    }
+    .footer-logo span {
+      display: block;
+      font-family: 'Tiro Tamil', serif;
+      font-size: 1rem; color: var(--saffron);
+    }
+    footer p {
+      color: var(--gold-dim); font-size: 0.85rem; margin-top: 1rem;
+    }
+    footer a { color: var(--gold-dim); text-decoration: none; }
+    footer a:hover { color: var(--gold); }
+
+    /* ══════════════════════════════════════════
+       ANIMATIONS
+    ══════════════════════════════════════════ */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ══════════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════════ */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .about-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .contact-wrap { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      #chat-window { width: calc(100vw - 2rem); right: 1rem; }
+    }
+    @media (max-width: 600px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="preloader-om">🕉</div>
+  <p class="preloader-text">பத்ரா கன்ஸ்ட்ரக்‌ஷன்</p>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <div class="nav-logo-icon"></div>
+    <h1>Bathra Construction
+      <span>பத்ரா கன்ஸ்ட்ரக்‌ஷன்</span>
+    </h1>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#booking" class="nav-cta">Book Now</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="kolam-pattern">🪷</div>
+  <div class="kolam-pattern">🌺</div>
+  <div class="hero-badge">✦ பாண்டிய கோவில் கலை ✦</div>
+  <h1 class="hero-title">
+    Temple Architecture
+    <span class="hero-title-tamil">திருக்கோவில் கட்டுமானம்</span>
+  </h1>
+  <p class="hero-subtitle">
+    Crafting sacred spaces with the grandeur of Pandian temple traditions —
+    authentic Dravidian gopurams, intricate stone carvings, and divine mandapams
+    built for generations to come.
+  </p>
+  <div class="hero-btns">
+    <a href="#booking" class="btn-primary">Get Free Estimate</a>
+    <a href="#gallery" class="btn-outline">View Our Work</a>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span class="marquee-item">திருக்கோவில் கட்டுமானம்</span>
+    <span class="marquee-item">Temple Architecture</span>
+    <span class="marquee-item">கோபுரம் வடிவமைப்பு</span>
+    <span class="marquee-item">Dravidian Style Construction</span>
+    <span class="marquee-item">பாண்டிய கலை</span>
+    <span class="marquee-item">Stone Carving & Sculpture</span>
+    <span class="marquee-item">மண்டப நிர்மாணம்</span>
+    <span class="marquee-item">Bathra Construction – Since 2001</span>
+    <span class="marquee-item">திருக்கோவில் கட்டுமானம்</span>
+    <span class="marquee-item">Temple Architecture</span>
+    <span class="marquee-item">கோபுரம் வடிவமைப்பு</span>
+    <span class="marquee-item">Dravidian Style Construction</span>
+    <span class="marquee-item">பாண்டிய கலை</span>
+    <span class="marquee-item">Stone Carving & Sculpture</span>
+    <span class="marquee-item">மண்டப நிர்மாணம்</span>
+    <span class="marquee-item">Bathra Construction – Since 2001</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap reveal">
+      <img src="https://images.unsplash.com/photo-1626516898527-81209d0e3ba9?w=700&q=80" alt="Temple Construction" />
+      <div class="about-img-badge">
+        <strong>20+</strong>
+        <span>Years of Excellence</span>
+      </div>
+    </div>
+    <div class="about-content reveal">
+      <span class="section-eyebrow">எங்களைப் பற்றி · About Us</span>
+      <h3>Sacred Spaces Built with Devotion</h3>
+      <p>
+        Bathra Construction is a premier temple architecture and construction company
+        rooted in the heart of Tamil Nadu. We specialize in authentic <strong style="color:var(--gold-light)">Pandian-style Dravidian architecture</strong>,
+        bringing centuries of sacred temple-building tradition into the modern era.
+      </p>
+      <p>
+        From magnificent gopurams to ornate mandapams and intricate vimanam,
+        every stone we place carries the spiritual legacy of South India's greatest
+        temple-builders.
+      </p>
+      <div class="about-features">
+        <div class="about-feature">
+          <div class="about-feature-icon">🏛</div>
+          <p>Authentic Pandian Architecture</p>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">🔱</div>
+          <p>Master Sthapathis (Temple Architects)</p>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">🪨</div>
+          <p>Traditional Stone & Granite Work</p>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">📜</div>
+          <p>Agama Shastra Compliant Designs</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">கோவில் காட்சியகம்</span>
+    <h2 class="section-title">Sacred <span>Temple Inspirations</span></h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">South Tamil Nadu's most magnificent temples that inspire our craft</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-card reveal">
+      <span class="gallery-tag">ஆண்டாள் கோவில்</span>
+      <img src="https://images.unsplash.com/photo-1601647081782-7b61b2e2f7b3?w=600&q=80" alt="Andal Kovil Srivilliputhur" />
+      <div class="gallery-card-overlay">
+        <h4>Andal Kovil</h4>
+        <p>ஸ்ரீவில்லிப்புத்தூர் · Srivilliputhur</p>
+      </div>
+    </div>
+    <div class="gallery-card reveal">
+      <span class="gallery-tag">மீனாக்ஷி அம்மன்</span>
+      <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=600&q=80" alt="Meenakshi Amman Kovil Madurai" />
+      <div class="gallery-card-overlay">
+        <h4>Meenakshi Amman Kovil</h4>
+        <p>மதுரை · Madurai</p>
+      </div>
+    </div>
+    <div class="gallery-card reveal">
+      <span class="gallery-tag">பாண்டிய கலை</span>
+      <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=600&q=80" alt="Pandian Temple Architecture" />
+      <div class="gallery-card-overlay">
+        <h4>Pandian Gopuram</h4>
+        <p>பாண்டிய நாட்டு கோவில்</p>
+      </div>
+    </div>
+    <div class="gallery-card reveal">
+      <span class="gallery-tag">கோபுரம்</span>
+      <img src="https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=600&q=80" alt="Temple Gopuram" />
+      <div class="gallery-card-overlay">
+        <h4>Dravidian Gopuram</h4>
+        <p>திராவிட கட்டிடக்கலை</p>
+      </div>
+    </div>
+    <div class="gallery-card reveal">
+      <span class="gallery-tag">சிற்பம்</span>
+      <img src="https://images.unsplash.com/photo-1590123715937-f22b56b9df40?w=600&q=80" alt="Temple Carvings" />
+      <div class="gallery-card-overlay">
+        <h4>Stone Sculptures</h4>
+        <p>கல் சிற்பங்கள்</p>
+      </div>
+    </div>
+    <div class="gallery-card reveal">
+      <span class="gallery-tag">மண்டபம்</span>
+      <img src="https://images.unsplash.com/photo-1555400038-63f5ba517a47?w=600&q=80" alt="Temple Mandapam" />
+      <div class="gallery-card-overlay">
+        <h4>Sacred Mandapam</h4>
+        <p>கல்யாண மண்டபம்</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">எங்கள் சேவைகள்</span>
+    <h2 class="section-title">Our Temple <span>Construction Services</span></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <span class="service-icon">🏛</span>
+      <h3>Temple Architecture Design
+        <span>கோவில் வடிவமைப்பு</span>
+      </h3>
+      <p>Complete Agama Shastra-based temple design including Vastu planning, blueprints, and 3D visualization in authentic Pandian Dravidian style.</p>
+      <ul>
+        <li>Gopuram Design</li>
+        <li>Vimanam Planning</li>
+        <li>Mandapam Layout</li>
+      </ul>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">🔱</span>
+      <h3>New Temple Construction
+        <span>புதிய கோவில் கட்டுமானம்</span>
+      </h3>
+      <p>Ground-up construction of new temples following traditional Pandian & Dravidian architectural principles with modern structural integrity.</p>
+      <ul>
+        <li>Foundation & Garbhagriha</li>
+        <li>Stone Masonry</li>
+        <li>Kalasam Installation</li>
+      </ul>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">🪨</span>
+      <h3>Stone Carving & Sculpture
+        <span>கல் சிற்பக்கலை</span>
+      </h3>
+      <p>Master craftsmen carving intricate deity sculptures, decorative friezes, pillar carvings, and temple iconography in granite and black stone.</p>
+      <ul>
+        <li>Deity Sculptures</li>
+        <li>Pillar Carvings</li>
+        <li>Decorative Friezes</li>
+      </ul>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">🔄</span>
+      <h3>Temple Renovation
+        <span>கோவில் புதுப்பித்தல்</span>
+      </h3>
+      <p>Careful restoration and renovation of ancient temples preserving original aesthetics while ensuring structural soundness and spiritual sanctity.</p>
+      <ul>
+        <li>Gopuram Restoration</li>
+        <li>Shrine Renovation</li>
+        <li>Kumbhabishekam Prep</li>
+      </ul>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">🌺</span>
+      <h3>Rajagopuram Construction
+        <span>ராஜகோபுரம் கட்டுமானம்</span>
+      </h3>
+      <p>Towering rajagopurams with authentic multi-tier construction, intricate stucco work, and vibrant deity paintings in classical Pandian tradition.</p>
+      <ul>
+        <li>Multi-Tier Towers</li>
+        <li>Stucco Sculptures</li>
+        <li>Color Paintings</li>
+      </ul>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">✨</span>
+      <h3>AI-Powered 3D Planning
+        <span>AI வடிவமைப்பு சேவை</span>
+      </h3>
+      <p>Modern AI-assisted temple design visualization, cost estimation, and construction timeline planning for transparent project management.</p>
+      <ul>
+        <li>3D Visualization</li>
+        <li>AI Cost Estimation</li>
+        <li>Timeline Planning</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div id="stats">
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <strong class="count" data-target="150">0</strong>
+      <span>Temples Built ·<br>கட்டிய கோவில்கள்</span>
+    </div>
+    <div class="stat-item reveal">
+      <strong class="count" data-target="20">0</strong>
+      <span>Years Experience ·<br>அனுபவ ஆண்டுகள்</span>
+    </div>
+    <div class="stat-item reveal">
+      <strong class="count" data-target="500">0</strong>
+      <span>Expert Craftsmen ·<br>திறமையான கலைஞர்கள்</span>
+    </div>
+    <div class="stat-item reveal">
+      <strong class="count" data-target="12">0</strong>
+      <span>Districts Served ·<br>சேவை செய்த மாவட்டங்கள்</span>
+    </div>
+  </div>
+</div>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">எங்கள் செயல்முறை</span>
+    <h2 class="section-title">How We <span>Build Your Temple</span></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="process-steps reveal">
+    <div class="process-line"></div>
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <div class="step-content">
+        <h4>Consultation & Vastu Study · ஆலோசனை</h4>
+        <p>We begin with a detailed consultation understanding your temple's purpose, deity, location, and spiritual requirements. Our Sthapathi performs Vastu and Agama Shastra analysis.</p>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <div class="step-content">
+        <h4>AI-Powered Design & 3D Visualization · வடிவமைப்பு</h4>
+        <p>Our AI-assisted design team creates detailed architectural blueprints and stunning 3D visualizations in authentic Pandian Dravidian style for your approval.</p>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <div class="step-content">
+        <h4>Cost Estimation & Contract · மதிப்பீடு</h4>
+        <p>Transparent cost breakdown with material specifications, timeline, and milestones. Flexible payment schedules aligned with construction phases.</p>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <div class="step-content">
+        <h4>Foundation & Sacred Rituals · அஸ்திவாரம்</h4>
+        <p>Bhumi Puja and sacred foundation laying followed by expert construction by master craftsmen using traditional methods and quality granite stone.</p>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">05</div>
+      <div class="step-content">
+        <h4>Completion & Kumbhabishekam · கும்பாபிஷேகம்</h4>
+        <p>Final inspection, painting, and preparation for the sacred Kumbhabishekam ceremony. We coordinate with priests for the auspicious temple consecration.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">இப்போதே தொடர்பு கொள்ளுங்கள்</span>
+    <h2 class="section-title">Book a Free <span>Temple Consultation</span></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="booking-wrap reveal">
+    <form id="bookingForm">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Your Name · உங்கள் பெயர்</label>
+          <input type="text" id="bName" placeholder="Enter your full name" required />
+        </div>
+        <div class="form-group">
+          <label>Phone Number · தொலைபேசி</label>
+          <input type="tel" id="bPhone" placeholder="+91 XXXXX XXXXX" required />
+        </div>
+        <div class="form-group">
+          <label>Email Address · மின்னஞ்சல்</label>
+          <input type="email" id="bEmail" placeholder="your@email.com" />
+        </div>
+        <div class="form-group">
+          <label>Project Type · திட்ட வகை</label>
+          <select id="bType" required>
+            <option value="">Select type...</option>
+            <option>New Temple Construction</option>
+            <option>Temple Renovation</option>
+            <option>Gopuram Construction</option>
+            <option>Stone Carving</option>
+            <option>Mandapam Construction</option>
+            <option>Rajagopuram Construction</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Location · இடம்</label>
+          <input type="text" id="bLocation" placeholder="District, Tamil Nadu" required />
+        </div>
+        <div class="form-group">
+          <label>Budget Range · பட்ஜெட்</label>
+          <select id="bBudget">
+            <option value="">Select budget...</option>
+            <option>Below ₹10 Lakhs</option>
+            <option>₹10 – 50 Lakhs</option>
+            <option>₹50 Lakhs – 1 Crore</option>
+            <option>₹1 – 5 Crores</option>
+            <option>Above ₹5 Crores</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label>Project Description · திட்ட விவரம்</label>
+          <textarea id="bDesc" placeholder="Describe your temple project — deity, size, style preferences..."></textarea>
+        </div>
+      </div>
+      <br>
+      <button type="submit" class="btn-primary" style="width:100%;text-align:center;font-size:1rem;padding:1rem;">
+        Submit Enquiry · விண்ணப்பிக்கவும்
+      </button>
+    </form>
+    <div id="bookingSuccess" style="display:none;text-align:center;padding:2rem;">
+      <div style="font-size:3rem;">🙏</div>
+      <h3 style="font-family:'Cinzel Decorative',serif;color:var(--gold-light);margin-top:1rem;">
+        நன்றி! Thank You!
+      </h3>
+      <p style="color:var(--cream-dark);margin-top:0.5rem;font-family:'Tiro Tamil',serif;">
+        Your enquiry has been received. Our team will contact you within 24 hours.
+        <br>உங்கள் விண்ணப்பம் பெறப்பட்டது. 24 மணி நேரத்தில் தொடர்பு கொள்வோம்.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENT -->
+<section id="payment">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">கட்டணம் செலுத்துங்கள்</span>
+    <h2 class="section-title">Secure <span>Payment Portal</span></h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">Pay your advance or milestone payment securely</p>
+  </div>
+  <div class="payment-wrap reveal">
+    <div class="payment-tabs">
+      <button class="pay-tab active" onclick="switchTab('upi')">📱 UPI Payment</button>
+      <button class="pay-tab" onclick="switchTab('bank')">🏦 Bank Transfer</button>
+      <button class="pay-tab" onclick="switchTab('cheque')">📋 Cheque / DD</button>
+    </div>
+
+    <!-- UPI TAB -->
+    <div class="pay-panel active" id="tab-upi">
+      <div class="pay-info">
+        <p>🪷 <strong style="color:var(--gold-light)">UPI Payment</strong> — Bathra Construction<br>
+        UPI ID: <strong style="color:var(--saffron)">bathra.construction@upi</strong></p>
+      </div>
+      <div class="form-group" style="margin-bottom:1.25rem;">
+        <label>Select Amount Preset</label>
+        <div class="amount-presets">
+          <button class="amt-btn" onclick="setAmount(10000, this)">₹10,000</button>
+          <button class="amt-btn" onclick="setAmount(25000, this)">₹25,000</button>
+          <button class="amt-btn" onclick="setAmount(50000, this)">₹50,000</button>
+          <button class="amt-btn" onclick="setAmount(100000, this)">₹1,00,000</button>
+        </div>
+      </div>
+      <div class="form-grid" style="margin-bottom:1.25rem;">
+        <div class="form-group">
+          <label>Amount (₹) · தொகை</label>
+          <input type="number" id="payAmount" placeholder="Enter amount" />
+        </div>
+        <div class="form-group">
+          <label>Your Name · பெயர்</label>
+          <input type="text" id="payName" placeholder="Account holder name" />
+        </div>
+        <div class="form-group">
+          <label>Phone / UPI ID · தொலைபேசி</label>
+          <input type="text" id="payUpi" placeholder="9XXXXXXXXX or UPI ID" />
+        </div>
+        <div class="form-group">
+          <label>Payment Purpose · நோக்கம்</label>
+          <select id="payPurpose">
+            <option>Advance Payment</option>
+            <option>Foundation Stage</option>
+            <option>Gopuram Stage</option>
+            <option>Final Payment</option>
+            <option>Renovation Advance</option>
+          </select>
+        </div>
+      </div>
+      <div class="upi-logos">
+        <span style="font-size:0.8rem;color:var(--cream-dark);">Accepted:</span>
+        <span class="upi-logo" style="color:#4CAF50;">GPay</span>
+        <span class="upi-logo" style="color:#5F259F;">PhonePe</span>
+        <span class="upi-logo" style="color:#002970;">Paytm</span>
+        <span class="upi-logo" style="color:#00BAF2;">BHIM</span>
+      </div>
+      <button class="btn-primary" onclick="processPayment()" style="width:100%;text-align:center;font-size:1rem;padding:1rem;margin-top:0.5rem;">
+        Pay Now · இப்போதே செலுத்துங்கள்
+      </button>
+    </div>
+
+    <!-- BANK TAB -->
+    <div class="pay-panel" id="tab-bank">
+      <div class="pay-info">
+        <p>
+          <strong style="color:var(--gold-light)">Bank Transfer Details</strong><br><br>
+          Account Name: <strong style="color:var(--saffron)">Bathra Construction</strong><br>
+          Bank: State Bank of India (SBI)<br>
+          Account No: <strong style="color:var(--saffron)">XXXX XXXX XXXX 5678</strong><br>
+          IFSC Code: <strong style="color:var(--saffron)">SBIN0001234</strong><br>
+          Branch: Madurai Main Branch, Tamil Nadu
+        </p>
+      </div>
+      <div class="form-group" style="margin-bottom:1rem;">
+        <label>Upload Transfer Receipt · ரசீதை பதிவேற்றுங்கள்</label>
+        <input type="file" accept="image/*,.pdf" />
+      </div>
+      <button class="btn-primary" onclick="alert('Receipt upload feature coming soon!')" style="width:100%;text-align:center;font-size:1rem;padding:1rem;">
+        Submit Receipt · ரசீதை சமர்ப்பிக்கவும்
+      </button>
+    </div>
+
+    <!-- CHEQUE TAB -->
+    <div class="pay-panel" id="tab-cheque">
+      <div class="pay-info">
+        <p>
+          <strong style="color:var(--gold-light)">Cheque / Demand Draft</strong><br><br>
+          Please draw Cheque / DD in favor of:<br>
+          <strong style="color:var(--saffron)">Bathra Construction</strong><br><br>
+          Send to our office:<br>
+          45, Temple Road, Madurai – 625001, Tamil Nadu<br><br>
+          Contact: <strong style="color:var(--saffron)">+91 98765 43210</strong> before sending.
+        </p>
+      </div>
+      <button class="btn-primary" onclick="window.location='#contact'" style="width:100%;text-align:center;font-size:1rem;padding:1rem;">
+        Contact Our Office · அலுவலகத்தை தொடர்பு கொள்ளுங்கள்
+      </button>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="pay-success" id="paySuccess">
+      <span class="pay-success-icon">✅</span>
+      <h3>Payment Initiated!</h3>
+      <p>Reference: <strong id="payRef"></strong></p>
+      <p>நன்றி! உங்கள் கட்டணம் பதிவு செய்யப்பட்டது. நாங்கள் உறுதிப்படுத்துவோம்.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">வாடிக்கையாளர் கருத்துகள்</span>
+    <h2 class="section-title">What Our <span>Devotees Say</span></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p>"Bathra Construction built our village Vinayagar temple with such devotion and precision. The gopuram is magnificent — exactly as we envisioned in Pandian style."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👨</div>
+        <div>
+          <div class="testi-name">திரு. ராமசுப்பிரமணியன்</div>
+          <div class="testi-loc">Virudhunagar, Tamil Nadu</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p>"The stone carvings and sculptures they created for our Amman temple are breathtaking. Every detail follows Agama Shastra. Truly master craftsmen."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👩</div>
+        <div>
+          <div class="testi-name">திருமதி. கமலா தேவி</div>
+          <div class="testi-loc">Sivakasi, Tamil Nadu</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p>"We engaged Bathra Construction for our temple renovation. Their AI planning tool helped us visualize the outcome before construction. Excellent professionalism."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👨</div>
+        <div>
+          <div class="testi-name">திரு. சுந்தரராஜன்</div>
+          <div class="testi-loc">Madurai, Tamil Nadu</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">தொடர்பு கொள்ளுங்கள்</span>
+    <h2 class="section-title">Contact <span>Bathra Construction</span></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="contact-wrap">
+    <div class="contact-info reveal">
+      <h3>Reach Us</h3>
+      <div class="contact-item">
+        <span class="contact-icon">📍</span>
+        <div>
+          <h4>Our Office · அலுவலகம்</h4>
+          <p>45, Temple Road, Anna Nagar<br>Madurai – 625001, Tamil Nadu</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">📞</span>
+        <div>
+          <h4>Phone · தொலைபேசி</h4>
+          <p>+91 98765 43210<br>+91 94876 54321</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">📧</span>
+        <div>
+          <h4>Email · மின்னஞ்சல்</h4>
+          <p>info@bathraconstruction.com<br>projects@bathraconstruction.com</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">🕐</span>
+        <div>
+          <h4>Working Hours · நேரம்</h4>
+          <p>Mon – Sat: 9:00 AM – 6:00 PM<br>Sunday: Closed</p>
+        </div>
+      </div>
+      <div class="social-links">
+        <a class="social-link" href="#">📘</a>
+        <a class="social-link" href="#">📸</a>
+        <a class="social-link" href="#">▶</a>
+        <a class="social-link" href="#">💬</a>
+      </div>
+    </div>
+    <div class="reveal">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d125718.40208424!2d78.0499786!3d9.9252007!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b00c582b1189633%3A0xd2a67e5c68a52f5b!2sMadurai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1688888888888"
+        width="100%" height="350"
+        style="border:2px solid var(--gold-dim);border-radius:2px;filter:sepia(30%) saturate(0.8) hue-rotate(10deg);"
+        allowfullscreen="" loading="lazy">
+      </iframe>
+      <div style="margin-top:1.5rem;text-align:center;">
+        <a href="tel:+919876543210" class="btn-primary">📞 Call Now</a>
+        &nbsp;&nbsp;
+        <a href="https://wa.me/919876543210" class="btn-outline">💬 WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    Bathra Construction
+    <span>பத்ரா கன்ஸ்ட்ரக்‌ஷன் · Since 2001</span>
+  </div>
+  <p style="margin-top:1.5rem;">
+    <a href="#about">About</a> &nbsp;|&nbsp;
+    <a href="#services">Services</a> &nbsp;|&nbsp;
+    <a href="#gallery">Gallery</a> &nbsp;|&nbsp;
+    <a href="#booking">Book Now</a> &nbsp;|&nbsp;
+    <a href="#payment">Payment</a>
+  </p>
+  <p style="margin-top:1rem;">
+    © 2024 Bathra Construction. All rights reserved. |
+    <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a>
+  </p>
+  <p style="margin-top:0.5rem;font-size:0.75rem;opacity:0.5;">
+    🕉 ஓம் நமச்சிவாய · ஓம் சக்தி · Powered by AI-Assisted Temple Design
+  </p>
+</footer>
+
+<!-- AI CHATBOT -->
+<button id="chatbot-btn" onclick="toggleChat()">
+  🪷
+  <span id="chatbot-badge">AI</span>
+</button>
+
+<div id="chat-window">
+  <div class="chat-header">
+    <div class="chat-header-info">
+      <div class="chat-avatar">🕉</div>
+      <div>
+        <h4>Bathra AI Assistant</h4>
+        <span>கோவில் கட்டுமான நிபுணர்</span>
+      </div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="chat-bubble bubble-bot">
+      🙏 வணக்கம்! Welcome to Bathra Construction.<br><br>
+      I'm your AI temple consultant. Ask me about temple architecture, costs, Agama Shastra, or construction timelines!<br><br>
+      <em>நான் கோவில் கட்டுமான நிபுணர் — கேள்விகள் கேளுங்கள்!</em>
+    </div>
+  </div>
+  <div class="chat-input-area">
+    <input class="chat-input" id="chatInput"
+      placeholder="Ask about temple construction..."
+      onkeydown="if(event.key==='Enter')sendChat()" />
+    <button class="chat-send" onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<script>
+  // ── PRELOADER ──
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      const pre = document.getElementById('preloader');
+      pre.style.opacity = '0';
+      setTimeout(() => pre.remove(), 800);
+    }, 1500);
+  });
+
+  // ── SCROLL REVEAL ──
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+
+  // ── COUNT UP ──
+  const counts = document.querySelectorAll('.count');
+  const countObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const target = +el.dataset.target;
+        let cur = 0;
+        const step = Math.ceil(target / 60);
+        const timer = setInterval(() => {
+          cur = Math.min(cur + step, target);
+          el.textContent = cur + (target >= 100 ? '+' : '+');
+          if (cur >= target) clearInterval(timer);
+        }, 25);
+        countObs.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  counts.forEach(c => countObs.observe(c));
+
+  // ── BOOKING FORM ──
+  document.getElementById('bookingForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    this.style.display = 'none';
+    document.getElementById('bookingSuccess').style.display = 'block';
+  });
+
+  // ── PAYMENT ──
+  function switchTab(id) {
+    document.querySelectorAll('.pay-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.pay-panel').forEach(p => p.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById('tab-' + id).classList.add('active');
+  }
+  function setAmount(val, btn) {
+    document.getElementById('payAmount').value = val;
+    document.querySelectorAll('.amt-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+  }
+  function processPayment() {
+    const amt = document.getElementById('payAmount').value;
+    const name = document.getElementById('payName').value;
+    if (!amt || !name) {
+      alert('Please fill amount and name · தொகை மற்றும் பெயரை நிரப்பவும்');
+      return;
+    }
+    const ref = 'BATHRA' + Date.now().toString().slice(-8);
+    document.getElementById('payRef').textContent = ref;
+    document.querySelector('.pay-panel.active').style.display = 'none';
+    document.querySelector('.payment-tabs').style.display = 'none';
+    document.getElementById('paySuccess').style.display = 'block';
+  }
+
+  // ── CHATBOT TOGGLE ──
+  function toggleChat() {
+    const win = document.getElementById('chat-window');
+    win.classList.toggle('open');
+    document.getElementById('chatbot-badge').textContent = win.classList.contains('open') ? '✕' : 'AI';
+  }
+
+  // ── AI CHAT ──
+  async function sendChat() {
+    const input = document.getElementById('chatInput');
+    const msg = input.value.trim();
+    if (!msg) return;
+    input.value = '';
+
+    const body = document.getElementById('chatBody');
+
+    // User bubble
+    const userDiv = document.createElement('div');
+    userDiv.className = 'chat-bubble bubble-user';
+    userDiv.textContent = msg;
+    body.appendChild(userDiv);
+
+    // Typing indicator
+    const typing = document.createElement('div');
+    typing.className = 'chat-bubble bubble-bot bubble-typing';
+    typing.innerHTML = '<span></span><span></span><span></span>';
+    body.appendChild(typing);
+    body.scrollTop = body.scrollHeight;
+
+    try {
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 1000,
+          system: `You are the AI assistant for Bathra Construction, a Tamil Nadu temple architecture and construction company. 
+You specialize in:
+- Pandian and Dravidian temple architecture
+- Agama Shastra and Vastu for temples
+- Gopuram, Vimanam, Mandapam, Rajagopuram construction
+- Stone carving and temple sculptures
+- Temple renovation and Kumbhabishekam
+- Cost estimation for temple projects in Tamil Nadu
+
+Answer in both English and Tamil (Tamil script when relevant). Be helpful, knowledgeable, and spiritually respectful.
+Keep answers concise (3-4 sentences max). 
+If asked about pricing: small temple starts from ₹5-15 lakhs, medium temple ₹15-50 lakhs, large temple ₹50 lakhs to several crores depending on size and features.
+Always end by suggesting they book a free consultation.`,
+          messages: [{ role: 'user', content: msg }]
+        })
+      });
+      const data = await res.json();
+      const reply = data.content?.map(c => c.text || '').join('') || 'I apologize, I could not process your request. Please call us at +91 98765 43210.';
+      typing.remove();
+      const botDiv = document.createElement('div');
+      botDiv.className = 'chat-bubble bubble-bot';
+      botDiv.textContent = reply;
+      body.appendChild(botDiv);
+    } catch (err) {
+      typing.remove();
+      const errDiv = document.createElement('div');
+      errDiv.className = 'chat-bubble bubble-bot';
+      errDiv.textContent = 'Please call us directly: +91 98765 43210 or fill the booking form above! 🙏';
+      body.appendChild(errDiv);
+    }
+    body.scrollTop = body.scrollHeight;
+  }
+
+  // ── NAV SCROLL EFFECT ──
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    nav.style.boxShadow = window.scrollY > 50 ? '0 4px 24px rgba(0,0,0,0.5)' : '';
+  });
+
+  // ── HAMBURGER ──
+  document.getElementById('hamburger').addEventListener('click', () => {
+    const nl = document.querySelector('.nav-links');
+    if (nl.style.display === 'flex') {
+      nl.style.display = 'none';
+    } else {
+      nl.style.cssText = 'display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:rgba(26,15,0,0.98);padding:1.5rem 2rem;gap:1.5rem;border-bottom:2px solid var(--gold-dim);';
+    }
+  });
+</script>
+</body>
+</html>
